@@ -79,7 +79,7 @@ class MainActivity : ComponentActivity() {
             this,
             onReady = { runOnUiThread { voiceReady = true } },
             onStart = { id -> runOnUiThread { speakingId = id } },
-            onDone = { id -> runOnUiThread { if (speakingId == id) speakingId = null; if (handsFree) listen() } },
+            onDone = { id -> runOnUiThread { if (speakingId == id) speakingId = null; if (handsFree) { listen() } } },
             onError = { id -> runOnUiThread { if (speakingId == id) speakingId = null } }
         )
         voice.init()
@@ -240,7 +240,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
             LazyColumn(state = listState, modifier = Modifier.weight(1f).padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                items(chat.size) { i ->
+                items(count = chat.size) { i ->
                     val msg = chat[i]
                     Box(Modifier.fillMaxWidth(), contentAlignment = if (msg.mine) Alignment.CenterEnd else Alignment.CenterStart) {
                         Column(Modifier.widthIn(max = 320.dp).clip(RoundedCornerShape(16.dp)).background(if (msg.mine) Accent2.copy(0.25f) else CardBg).padding(12.dp)) {
@@ -250,7 +250,7 @@ class MainActivity : ComponentActivity() {
                                 Row {
                                     val uid = "msg_$i"
                                     IconButton(onClick = { if (speakingId == uid) stopSpeaking() else say(msg.text, uid) }, modifier = Modifier.size(32.dp)) {
-                                        Icon(if (speakingId == uid) Icons.Default.Stop else Icons.Default.VolumeUp, null, tint = if (speakingId == uid) Accent else TextSecondary, modifier = Modifier.size(18.dp))
+                                        Icon(if (speakingId == uid) Icons.Default.StopCircle else Icons.Default.VolumeUp, null, tint = if (speakingId == uid) Accent else TextSecondary, modifier = Modifier.size(18.dp))
                                     }
                                     IconButton(onClick = { (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("MHAJ", msg.text)) }, modifier = Modifier.size(32.dp)) {
                                         Icon(Icons.Default.ContentCopy, null, tint = TextSecondary, modifier = Modifier.size(18.dp))
