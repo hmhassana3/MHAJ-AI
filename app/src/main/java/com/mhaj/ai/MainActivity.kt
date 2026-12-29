@@ -2,6 +2,7 @@ package com.mhaj.ai
 
 import android.Manifest
 import android.content.ClipData
+import android.content.Context
 import android.content.ClipboardManager
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -15,6 +16,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -210,7 +212,7 @@ class MainActivity : ComponentActivity() {
             Text("v0.6 \u00B7 Muhammad Hassan", color = TextSecondary, style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(40.dp))
             IconButton(onClick = { if (handsFree) { handsFree = false; ear?.cancel(); status = "" } else { handsFree = true; listen() } }, modifier = Modifier.size(96.dp)) {
-                Icon(if (handsFree) Icons.Default.Mic else Icons.Default.MicNone, null, tint = Accent, modifier = Modifier.size(48.dp))
+                Icon(if (handsFree) Icons.Default.Mic else Icons.Default.MicOff, null, tint = Accent, modifier = Modifier.size(48.dp))
             }
             Text(if (handsFree) "VOICE ON \u00B7 \u06A9\u06C1\u0648 \u0645\u06BE\u0627\u062C" else "Mic dabao", color = if (handsFree) Accent else TextSecondary)
             if (status.isNotBlank()) Text(status, color = Accent)
@@ -234,7 +236,7 @@ class MainActivity : ComponentActivity() {
                 Text("MHAJ", color = Accent, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                 Text(taskMode.name, color = TextSecondary, style = MaterialTheme.typography.labelSmall)
                 IconButton(onClick = { if (handsFree) { handsFree = false; ear?.cancel(); status = "" } else { handsFree = true; listen() } }) {
-                    Icon(if (handsFree) Icons.Default.Mic else Icons.Default.MicNone, null, tint = if (handsFree) Accent else TextSecondary)
+                    Icon(if (handsFree) Icons.Default.Mic else Icons.Default.MicOff, null, tint = if (handsFree) Accent else TextSecondary)
                 }
             }
             LazyColumn(state = listState, modifier = Modifier.weight(1f).padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -250,7 +252,7 @@ class MainActivity : ComponentActivity() {
                                     IconButton(onClick = { if (speakingId == uid) stopSpeaking() else say(msg.text, uid) }, modifier = Modifier.size(32.dp)) {
                                         Icon(if (speakingId == uid) Icons.Default.Stop else Icons.Default.VolumeUp, null, tint = if (speakingId == uid) Accent else TextSecondary, modifier = Modifier.size(18.dp))
                                     }
-                                    IconButton(onClick = { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("MHAJ", msg.text)) }, modifier = Modifier.size(32.dp)) {
+                                    IconButton(onClick = { (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("MHAJ", msg.text)) }, modifier = Modifier.size(32.dp)) {
                                         Icon(Icons.Default.ContentCopy, null, tint = TextSecondary, modifier = Modifier.size(18.dp))
                                     }
                                 }
