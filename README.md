@@ -1,103 +1,38 @@
-# MHAJ AI (مھاج) v0.5
+# MHAJ AI (مھاج) v0.6
 
 **Created by Muhammad Hassan**
 
-Personal multi-AI Android assistant focused on:
+## Important (why old APK looked unchanged)
 
-- Natural chat (Urdu / English / Roman Urdu)
-- **Strong coding** (Build mode)
-- **Phone & app control**
-- Voice conversation with correct speak/type rules
+Old `build.yml` was unzipping an **old MHAJ-AI.zip** and overwriting the new source.
+That workflow and zip are **deleted**. Only `android.yml` remains — it builds the live source tree.
 
----
+## v0.6 changes
 
-## What this version does
+- **VoiceEngine**: Google TTS engine, pitch ~1.18 (young medium boy voice), rate 0.95
+- Better Urdu locale selection (ur-PK → ur-IN fallback)
+- Text cleanup so code/markdown is not mangled when spoken
+- Darker neon theme colors
+- Fast / Smart / Build modes
+- Phone + app control
+- Speak when spoken / type when typed + speaker buttons
+- No image/video/audio generation
 
-| Feature | Status |
-|---------|--------|
-| Multi-AI providers (Gemini, OpenAI, Claude, Grok, DeepSeek, Mistral, Qwen, Custom) | ✅ |
-| Automatic model discovery & selection | ✅ |
-| **Fast / Smart / Build modes** | ✅ |
-| Speak → reply spoken · Type → reply typed | ✅ |
-| Speaker button on every AI message | ✅ |
-| Wake-word style hands-free (“مھاج”) | ✅ |
-| Phone controller (apps, torch, volume, alarm, dial, SMS, Wi-Fi, Bluetooth, battery…) | ✅ |
-| App launcher / list apps | ✅ |
-| Personal memory | ✅ |
-| Encrypted API keys (Android Keystore) | ✅ |
-| Identity: Muhammad Hassan / مھاج | ✅ |
-| Image / Video / Audio generation | ❌ Removed (as requested) |
+## Voice quality tip (required for good Urdu)
 
----
+On the phone:
 
-## Modes
+1. **Settings → Accessibility → Text-to-speech output**
+2. Preferred engine: **Speech Recognition & Synthesis (Google)**
+3. Install **Urdu** voice data (offline pack)
+4. Optional: set language to Urdu (Pakistan / India)
 
-- **Smart** — balanced default
-- **Fast** — prefers lighter / faster models
-- **Build** — prefers strongest coding models (Claude / GPT / DeepSeek first)
+Without Urdu voice data, Android falls back to English pronunciation of Urdu words.
 
----
+## Build
 
-## Voice rules (important)
-
-1. When you **speak**, MHAJ **speaks** the answer (and shows it in chat).
-2. When you **type**, MHAJ **types** the answer only.
-3. Every AI message has a **Speaker** button → play / stop that message.
-4. Hands-free: tap the orb or mic → say **“مھاج”** → it replies “جی، میں حاضر ہوں۔”
-
----
-
-## Phone control
-
-MHAJ can (with your permissions):
-
-- Open installed apps (WhatsApp, Chrome, YouTube, Camera, Settings…)
-- List apps by name
-- Flashlight on/off
-- Volume up/down
-- Set alarm
-- Battery status
-- Open dialer / SMS composer
-- Wi-Fi / Bluetooth / main Settings
-- Open URLs
-
-These work especially well with **Gemini** (function calling).
-
----
-
-## Setup
-
-1. Open **Settings** tab
-2. Paste API key for at least one provider → **Save** → **Test**
-3. (Optional) Choose **Build** mode for coding work
-4. Grant microphone permission when asked
-
----
-
-## Build APK
-
-GitHub Actions builds a debug APK on every push to `main`.
-
-Or locally:
+GitHub Actions → workflow **Android APK** → artifact `MHAJ-AI-debug`
 
 ```bash
 gradle assembleDebug
 ```
-
-APK path: `app/build/outputs/apk/debug/app-debug.apk`
-
----
-
-## Identity
-
-MHAJ permanently knows:
-
-> مجھے محمد حسن نے بنایا ہے۔ میں ان کا ذاتی AI اسسٹنٹ مھاج ہوں۔
-
----
-
-## Notes
-
-- No image, video or audio generation in this version.
-- Background continuous wake-word while screen-off is limited by Android; hands-free works while the app is open / recent.
-- Prefer a secure backend proxy for production API keys (keys in an APK can be extracted).
